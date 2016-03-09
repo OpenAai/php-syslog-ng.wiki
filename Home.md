@@ -8,7 +8,7 @@ I have only tested this installation with Ubuntu (14.04/16.04) and Debian 8. Thi
 ####Extra software
 Install the necessary software.
 
-`sudo apt-get install apache2 php5 php5-gd php5-cli php5-mysql php5-ldap mysql-server syslog-ng msttcorefonts libtext-levenshteinxs-perl`
+`sudo apt-get install apache2 php5 php5-gd php5-cli php5-mysql php5-ldap mysql-server syslog-ng msttcorefonts libtext-levenshteinxs-perl git`
 
 ####Web config
 `git clone https://github.com/OpenAai/php-syslog-ng.git`
