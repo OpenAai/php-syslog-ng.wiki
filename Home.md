@@ -6,11 +6,12 @@ I have only tested this installation with Ubuntu (14.04/16.04) and Debian 8. Thi
 
 ### Installation
 Install the necessary software.
-
+####Extra software
 `sudo apt-get install apache2 php5 php5-gd php5-cli php5-mysql php5-ldap mysql-server syslog-ng msttcorefonts libtext-levenshteinxs-perl`
 
 The working directory for Apache will be /var/www, so that where the php-syslog-ng software will be placed.
 
+####Web config
 `git clone https://github.com/OpenAai/php-syslog-ng.git`
 
 `sudo cp -ra php-syslog-ng/www/* /var/www`
@@ -29,6 +30,9 @@ The working directory for Apache will be /var/www, so that where the php-syslog-
 
 `sudo service apache2 reload`
 
+* * Now start the web installation by going to your newly created website.
+
+####Syslog-ng & log config
 `sudo cp /var/www/scripts/contrib/system_configs/syslog-ng.conf /etc/syslog-ng/conf.d/logzilla.conf`
 
 `sudo systemctl restart syslog-ng.service`
