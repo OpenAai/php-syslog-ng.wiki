@@ -30,7 +30,7 @@ The working directory for Apache will be /var/www, so that where the php-syslog-
 
 `sudo service apache2 reload`
 
-* * Now start the web installation by going to your newly created website.
+* Now start the web installation by going to your newly created website.
 
 ####Syslog-ng & log config
 `sudo cp /var/www/scripts/contrib/system_configs/syslog-ng.conf /etc/syslog-ng/conf.d/logzilla.conf`
