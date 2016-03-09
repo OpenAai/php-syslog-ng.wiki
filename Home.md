@@ -38,11 +38,11 @@ Install the necessary software.
 
 `sudo mkdir /var/log/logzilla`
 
-Add the content of the file /var/www/scripts/contrib/system_configs/crontab to the crontab of root
+* Add the content of the file /var/www/scripts/contrib/system_configs/crontab to the crontab of root
 
 `sudo crontab -e`
 
-Create a file "/etc/logrotate.d/logzilla" with the content
+* Create a file "/etc/logrotate.d/logzilla" with the content
 
 `var/log/logzilla/*.log {`
 
