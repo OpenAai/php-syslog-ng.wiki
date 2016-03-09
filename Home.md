@@ -14,3 +14,47 @@ The working directory for Apache will be /var/www, so that where the php-syslog-
 `git clone https://github.com/OpenAai/php-syslog-ng.git`
 
 `sudo cp -ra php-syslog-ng/www/* /var/www`
+
+`sudo rm -r /var/www/html/`
+
+`sudo mv php-syslog-ng/www/* /var/www/`
+
+`sudo mkdir /var/www/html/config`
+
+`sudo chown -R www-data:www-data /var/www`
+
+`sudo sed -i -e 's/max_execution_time = 30/max_execution_time = 60/g' /etc/php5/apache2/php.ini`
+
+`sudo sed -i -e 's/display_errors = Off/display_errors = On/g' /etc/php5/apache2/php.ini`
+
+`sudo service apache2 reload`
+
+`sudo cp /var/www/scripts/contrib/system_configs/syslog-ng.conf /etc/syslog-ng/conf.d/logzilla.conf`
+
+`sudo systemctl restart syslog-ng.service`
+
+`sudo mkdir /var/log/logzilla`
+
+Add the content of the file /var/www/scripts/contrib/system_configs/crontab to the crontab of root
+
+`sudo crontab -e`
+
+Create a file "/etc/logrotate.d/logzilla" with the content
+
+`var/log/logzilla/*.log {`
+
+`  missingok`
+
+`  compress`
+
+`  rotate 5`
+
+`  daily`
+
+`  postrotate`
+
+`  /etc/init.d/syslog-ng restart > /dev/null 2>&1 || true`
+
+`  endscript`
+
+`}`
