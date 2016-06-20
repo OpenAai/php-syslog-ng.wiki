@@ -36,12 +36,20 @@ With the content of: <tt>/var/www/scripts/contrib/system_configs/crontab</tt>
 *Create logrotate
 <pre>vi /etc/logrotate.d/logzilla.conf</pre>
 Content:
-<pre>var/log/logzilla/*.log {
-missingok
-compress
-rotate 5
-daily
-postrotate
-/etc/init.d/syslog-ng restart > /dev/null 2>&1 || true
-endscript
-}</pre>
+`/var/log/logzilla/*.log {`
+
+`missingok`
+
+`compress`
+
+`rotate 5`
+
+`daily`
+
+`postrotate`
+
+`/etc/init.d/syslog-ng restart > /dev/null 2>&1 || true`
+
+`endscript`
+
+`}`
