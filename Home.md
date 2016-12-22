@@ -5,8 +5,8 @@ This installation document may miss some details, but will give you the rough li
 I have only tested this installation with Ubuntu (14.04/16.04) and Debian 8. This is completely based upon a fresh installation of a new server. I prefer to work with virtual machines.
 
 ### Debian installation
-* Logon a root
-Add to <tt>/etc/apt/sources.list</tt>
+* Logon as root
+* Add to <tt>/etc/apt/sources.list</tt>
 <pre>deb http://ftp.de.debian.org/debian jessie main contrib</pre>
 * And reload repo's
 <pre>apt-get update</pre>
